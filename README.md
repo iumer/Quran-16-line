@@ -1,35 +1,82 @@
-# Quran 16-Line
+<div align="center">
 
-Android reader for the Holy Quran using the **Taj Company 16-lines mushaf PDF** (559 pages).
+<img src="docs/images/banner.jpg" alt="Quran Pak 16 Lines: jump straight to any page and line" width="720">
 
-## Source PDF
-The app ships the repository PDF:
+# 📖 Quran Pak 16 Lines
 
-`48AlQuranAlKareem16Lines-TajCompany-Www.momeen.blogspot.com-Www.quranpdf.blogspot.in.pdf`
+**An ad-free, offline Android reader for the 16-line Quran (Taj Company mushaf).**
 
-Bundled renderable copy: `app/src/main/assets/quran_16_lines.pdf`
+[![Download APK](https://img.shields.io/github/v/release/iumer/Quran-16-line?label=download%20APK)](https://github.com/iumer/Quran-16-line/releases/latest/download/Quran16Line.apk)
+![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
+![Offline](https://img.shields.io/badge/offline-no%20ads-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## V1.1 features
-- Exact mushaf pages via Android `PdfRenderer`
-- Left/right swipe (RTL)
-- Tap a line band to highlight (16 equal lines per page)
-- Bookmark pages
-- Search by page, surah, or ayat
-- Offline
+</div>
+
+---
+
+## About
+
+Many people in Pakistan and India read from the **16-line Taj Company mushaf**, but most Quran apps use a different page layout. This app shows the exact Taj Company pages (559 pages), so the page and line you remember are where you expect them. No ads, no account and no internet needed.
+
+## Features
+
+- **Exact mushaf pages**, rendered from the Taj Company 16-line PDF with Android `PdfRenderer`
+- **Right-to-left swipe** between pages, like a printed mushaf, with pinch-to-zoom
+- **Tap a line to highlight it**; the app resumes from your last highlighted page and line
+- **Search by page, surah or ayah**, backed by a full Taj 16-line page / surah / ayah directory
+- **Bookmarks**
+- **Works fully offline**
 
 ## Download
-Always the same link (APK is overwritten on each release):
 
-https://raw.githubusercontent.com/iumer/Quran-16-line/cursor/quran-reader-v1-76fd/dist/Quran16Line.apk
+**[⬇ Download the latest APK](https://github.com/iumer/Quran-16-line/releases/latest/download/Quran16Line.apk)**
 
-App name: **Quran Pak 16 Lines**
+This link always points to the newest version. You can also pick a version on the [Releases](https://github.com/iumer/Quran-16-line/releases) page.
 
-## Build
+To install, open the APK on your phone and allow installs from your browser or file manager when Android asks.
+
+## Build from source
+
+Requirements: JDK 17+, Android SDK (compile SDK 34).
+
 ```bash
+git clone https://github.com/iumer/Quran-16-line.git
+cd Quran-16-line
 echo "sdk.dir=$ANDROID_HOME" > local.properties
-./gradlew assembleRelease
+
+./gradlew test              # unit tests
+./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease   # release build (unsigned unless a keystore is configured)
 ```
 
-## Docs
-- Plan: `docs/V1_PLAN.md`
-- Prototype: `prototypes/reader.html`
+## Project structure
+
+```
+Quran-16-line/
+├── app/src/main/
+│   ├── java/com/quran16line/app/
+│   │   ├── data/           # PDF mushaf source, Quran page/surah/ayah repository, preferences
+│   │   ├── ui/             # Compose screens: home, reader, search, bookmarks, theme
+│   │   └── viewmodel/
+│   └── assets/             # Bundled mushaf PDF and page index (quran_pages.json)
+├── app/src/test/           # Unit tests: search navigation, line highlight, reading resume
+├── docs/                   # V1 plan, surah → page index, images
+├── prototypes/reader.html  # Early HTML prototype of the reader
+├── scripts/                # Rebuilds the Taj page/surah/ayah directory
+├── tools/                  # Source data for the Taj 16-line layout
+└── source-pdf/             # The original Taj Company 16-line PDF
+```
+
+## Source
+
+The mushaf pages come from the Taj Company 16-line Quran PDF (originally shared via momeen.blogspot.com / quranpdf.blogspot.in).
+
+## License
+
+The app's source code is under the [MIT License](LICENSE) © 2026 iUmer Farooq. The mushaf PDF belongs to its original publisher and is not covered by this license.
+
+---
+
+<div align="center">Built by <a href="https://github.com/iumer">iUmer Farooq</a></div>
